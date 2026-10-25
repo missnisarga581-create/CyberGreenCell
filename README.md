@@ -4,9 +4,6 @@
 
 Base stations run near full power at 3 AM, even when almost nobody is connected. GreenCell forecasts traffic, puts quiet cells to sleep only when their neighbours can safely absorb the load, and wakes them instantly when demand returns. Every decision comes with a plain-language reason.
 
-**Live demo:** _add your Streamlit link here_
-
----
 
 ## What it does
 

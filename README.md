@@ -85,7 +85,7 @@ Required columns: `time, cell, load`. At least 28 days of data, starting on a Mo
 | `datasets/` | Synthetic test datasets (see `datasets/README.md`) |
 | `DEMO_GUIDE.md` | Demo script and likely questions |
 
-## Honest limits
+## Limitations
 
 - **Synthetic data** unless you supply a CSV. Power figures, tariff, grid factor, prices and eligibility shares are editable **assumptions**, not measurements.
 - **Load-only simulation:** no handover, interference or coverage-hole modelling. A production system must also check coverage KPIs.

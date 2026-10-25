@@ -1,0 +1,13 @@
+file,rows,purpose,expect,error_contains
+synthetic_normal_28d.csv,6048,"Baseline realistic network: 9 site types, weekday/weekend pattern, a Monday holiday (26 Jan) and an evening crowd event (30 Jan).",ok,
+synthetic_daytime_heavy.csv,6048,"Office + campus sites: busy by day, quiet at night. Savings can only come from the night hours.",ok,
+synthetic_always_busy.csv,6048,"Heavily loaded, nearly flat traffic all day. Expect almost nothing to sleep: the optimizer must NOT force savings.",ok,
+synthetic_bursty_noisy.csv,6048,High noise and random traffic bursts. Stresses the forecaster and the safety guardrail.,ok,
+synthetic_dirty_data.csv,5987,"Missing rows, empty values, duplicates, negatives, values above 100, shuffled order. Expect warnings but a successful run.",ok,
+synthetic_15min_resolution.csv,24192,15-minute data. Expect automatic resampling to hourly.,ok,
+synthetic_starts_midweek_35d.csv,7560,35 days starting on a Wednesday. Expect the loader to skip ahead to the first Monday and still find 28 days.,ok,
+synthetic_15_cells.csv,10080,15 sites in the file (6 are very quiet rural sites). Expect the 9 busiest to be used.,ok,
+invalid_too_short_10d.csv,2160,Only 10 days. Expect a clear error asking for 28 days starting on a Monday.,error,28 days
+invalid_midweek_28d.csv,6048,Exactly 28 days but starting on a Tuesday. Expect a clear error (no full 28 days from a Monday).,error,28 days
+invalid_only_5_cells.csv,3360,Only 5 sites. Expect a clear error that at least 9 are needed.,error,at least 9
+invalid_wrong_columns.csv,6048,"Columns are timestamp, site, value instead of time, cell, load. Expect a clear error naming the missing columns.",error,missing column
